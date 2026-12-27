@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+  --font-display: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  /* لوحة الألوان: أخضر تركوازي + كهرماني */
+  --color-paper: #edf6f3;
+  --color-panel: #ffffff;
+  --color-panel-soft: #f5fbf9;
+  --color-line: #d9eae5;
+  --color-line-strong: #bcd9d2;
+
+  --color-ink: #0b2e2a;
+  --color-muted: #5a7a74;
+
+  --color-brand: #0f766e;
+  --color-brand-dark: #0a5750;
+  --color-brand-bright: #14b8a6;
+  --color-brand-soft: #d6f1ec;
+
+  --color-amber: #f59e0b;
+  --color-amber-dark: #b45309;
+  --color-amber-soft: #fef3dc;
+
+  --color-danger: #dc2626;
+  --color-danger-soft: #fde9e9;
+  --color-success: #16a34a;
+  --color-success-soft: #e2f7e8;
+
+  --color-sidebar: #082824;
+  --color-sidebar-2: #0e3a35;
+
+  --shadow-soft: 0 10px 30px rgba(8, 40, 36, 0.06);
+  --shadow-card: 0 18px 45px rgba(8, 40, 36, 0.09);
+  --radius-card: 22px;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--color-brand-soft);
+}
+
+@layer components {
+  .card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0f766e 0%, #14a08f 100%);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(15, 118, 110, 0.28);
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 14px 28px rgba(15, 118, 110, 0.36);
+    transform: translateY(-1px);
+  }
+
+  .btn-amber {
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+    color: #3b2400;
+    box-shadow: 0 10px 22px rgba(245, 158, 11, 0.28);
+  }
+  .btn-amber:hover:not(:disabled) {
+    box-shadow: 0 14px 28px rgba(245, 158, 11, 0.36);
+  }
+
+  .btn-ghost {
+    background: var(--color-panel);
+    color: var(--color-ink);
+    border-color: var(--color-line-strong);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-panel-soft);
+    border-color: var(--color-brand);
+    color: var(--color-brand-dark);
+  }
+
+  .btn-danger {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+    border-color: #f6c9c9;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--color-danger);
+    color: #fff;
+  }
+
+  .btn-sm {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 11px;
+    font-size: 13px;
+  }
+
+  .input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1px solid var(--color-line-strong);
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .input::placeholder {
+    color: #9db5b0;
+  }
+  .input:focus {
+    border-color: var(--color-brand-bright);
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
+  }
+  textarea.input {
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .field-hint {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--color-muted);
+  }
+}
+
+/* شريط تمرير هادئ */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  background: #b7d5cf;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

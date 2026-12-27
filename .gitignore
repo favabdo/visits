@@ -1,0 +1,11 @@
+node_modules/
+dist/
+bin/
+obj/
+server/wwwroot/
+server/appsettings.Development.json
+.env
+.env.*
+!.env.example
+*.log
+*.user

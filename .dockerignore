@@ -1,0 +1,13 @@
+.git
+.gitignore
+**/node_modules
+**/dist
+client/dist
+server/bin
+server/obj
+server/wwwroot
+server/appsettings.Development.json
+.env
+.env.*
+!.env.example
+*.log
