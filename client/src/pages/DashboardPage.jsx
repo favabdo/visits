@@ -139,7 +139,7 @@ export default function DashboardPage() {
               ))}
             </select>
           </div>
-          <div>
+          <div className="min-w-0">
             <label className="field-label">من تاريخ</label>
             <input
               type="date"
@@ -148,7 +148,7 @@ export default function DashboardPage() {
               onChange={e => setFilters(f => ({ ...f, from: e.target.value, to: f.to && e.target.value > f.to ? e.target.value : f.to }))}
             />
           </div>
-          <div>
+          <div className="min-w-0">
             <label className="field-label">إلى تاريخ</label>
             <input
               type="date"

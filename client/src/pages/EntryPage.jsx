@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  CalendarDays,
   Car,
   CheckCircle2,
   ClipboardList,
@@ -221,22 +220,21 @@ export default function EntryPage() {
 
             {/* تاريخ الحركة + العميل */}
             <div className="grid gap-4 sm:grid-cols-[190px_1fr]">
-              <div>
+              <div className="min-w-0">
                 <label className="field-label">
                   تاريخ الحركة <span className="text-danger">*</span>
                 </label>
-                <div className="relative">
-                  <CalendarDays size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                <div className="relative w-full min-w-0">
                   <input
                     type="date"
-                    className="input !pr-10"
+                    className="input"
                     value={form.movementDate}
                     max={todayISO()}
                     onChange={e => setField('movementDate', e.target.value)}
                   />
                 </div>
               </div>
-              <div>
+              <div className="min-w-0">
                 <label className="field-label">
                   اسم العميل <span className="text-danger">*</span>
                 </label>
