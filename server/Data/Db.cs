@@ -8,8 +8,16 @@ public class Db
 
     public Db(IConfiguration config)
     {
-        _cs = config.GetConnectionString("Default")
-              ?? throw new InvalidOperationException("ConnectionStrings:Default is missing");
+        var raw = config.GetConnectionString("Default")
+                  ?? throw new InvalidOperationException("ConnectionStrings:Default is missing");
+
+        // Normalize the connection: the server uses an old certificate, so never
+        // require certificate validation and keep encryption optional.
+        var builder = new SqlConnectionStringBuilder(raw);
+        builder.Encrypt = SqlConnectionEncryptOption.Optional;
+        builder.TrustServerCertificate = true;
+        builder.ConnectTimeout = builder.ConnectTimeout > 0 ? builder.ConnectTimeout : 30;
+        _cs = builder.ConnectionString;
     }
 
     public async Task<SqlConnection> OpenAsync()

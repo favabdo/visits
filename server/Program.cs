@@ -96,7 +96,20 @@ app.MapFallback(async context =>
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<Db>();
-    await db.EnsureSchemaAsync();
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    for (var attempt = 1; ; attempt++)
+    {
+        try
+        {
+            await db.EnsureSchemaAsync();
+            break;
+        }
+        catch (Exception ex) when (attempt < 5)
+        {
+            logger.LogError(ex, "Database start-up failed (attempt {Attempt}/5), retrying in 5s", attempt);
+            await Task.Delay(TimeSpan.FromSeconds(5));
+        }
+    }
 }
 
 app.Run();
