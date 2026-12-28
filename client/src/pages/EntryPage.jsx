@@ -179,8 +179,8 @@ export default function EntryPage() {
       {/* نموذج التسجيل */}
       <section className="space-y-4">
         <div className="card overflow-hidden">
-          <div className="flex items-center gap-3 border-b border-line bg-gradient-to-l from-brand-soft/60 to-transparent px-6 py-5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brand-bright text-white">
+          <div className="flex items-center gap-3 border-b border-line bg-gradient-to-l from-brand-soft/60 to-transparent px-4 py-4 sm:px-6 sm:py-5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brand-bright text-white sm:h-11 sm:w-11">
               {editingId ? <Pencil size={20} /> : <Plus size={22} />}
             </div>
             <div>
@@ -193,7 +193,7 @@ export default function EntryPage() {
             </div>
           </div>
 
-          <form onSubmit={submit} className="space-y-5 p-6" noValidate>
+          <form onSubmit={submit} className="space-y-3.5 p-4 sm:space-y-5 sm:p-6" noValidate>
             {error && <Alert tone="error" onClose={() => setError('')}>{error}</Alert>}
             {success && <Alert tone="success" onClose={() => setSuccess('')}>{success}</Alert>}
 
@@ -214,27 +214,40 @@ export default function EntryPage() {
                       </option>
                     ))}
                 </select>
-                <p className="field-hint">اختر المندوب صاحب الحركة، أو اتركها لك.</p>
+                <p className="field-hint hidden sm:block">اختر المندوب صاحب الحركة، أو اتركها لك.</p>
               </div>
             )}
 
-            {/* تاريخ الحركة + العميل */}
-            <div className="grid gap-4 sm:grid-cols-[190px_1fr]">
+            {/* التاريخ + الكمية + العميل: على الموبايل التاريخ والكمية جنب بعض */}
+            <div className="grid grid-cols-[minmax(0,1fr)_100px] gap-3 sm:grid-cols-[190px_120px_minmax(0,1fr)] sm:gap-4">
               <div className="min-w-0">
                 <label className="field-label">
                   تاريخ الحركة <span className="text-danger">*</span>
                 </label>
-                <div className="relative w-full min-w-0">
-                  <input
-                    type="date"
-                    className="input"
-                    value={form.movementDate}
-                    max={todayISO()}
-                    onChange={e => setField('movementDate', e.target.value)}
-                  />
-                </div>
+                <input
+                  type="date"
+                  className="input"
+                  value={form.movementDate}
+                  max={todayISO()}
+                  onChange={e => setField('movementDate', e.target.value)}
+                />
               </div>
               <div className="min-w-0">
+                <label className="field-label">
+                  الكمية <span className="text-danger">*</span>
+                </label>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  step="any"
+                  className="input"
+                  value={form.quantity}
+                  onChange={e => setField('quantity', e.target.value)}
+                  placeholder="0"
+                />
+              </div>
+              <div className="col-span-2 min-w-0 sm:col-span-1">
                 <label className="field-label">
                   اسم العميل <span className="text-danger">*</span>
                 </label>
@@ -251,64 +264,47 @@ export default function EntryPage() {
               </div>
             </div>
 
-            {/* الصنف + الكمية */}
-            <div className="grid gap-4 sm:grid-cols-[1fr_160px]">
-              <div>
-                <label className="field-label">
-                  اسم الصنف <span className="text-danger">*</span>
-                </label>
-                <div className="relative">
-                  <Package size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
-                  <input
-                    className="input !pr-10"
-                    value={form.itemName}
-                    onChange={e => setField('itemName', e.target.value)}
-                    placeholder="اكتب اسم الصنف"
-                    maxLength={200}
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="field-label">
-                  الكمية <span className="text-danger">*</span>
-                </label>
+            {/* الصنف */}
+            <div className="min-w-0">
+              <label className="field-label">
+                اسم الصنف <span className="text-danger">*</span>
+              </label>
+              <div className="relative">
+                <Package size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
                 <input
-                  type="number"
-                  inputMode="decimal"
-                  min="0"
-                  step="any"
-                  className="input"
-                  value={form.quantity}
-                  onChange={e => setField('quantity', e.target.value)}
-                  placeholder="0"
+                  className="input !pr-10"
+                  value={form.itemName}
+                  onChange={e => setField('itemName', e.target.value)}
+                  placeholder="اكتب اسم الصنف"
+                  maxLength={200}
                 />
               </div>
             </div>
 
             {/* السيارة + السائق */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <div className="min-w-0">
                 <label className="field-label">رقم السيارة</label>
                 <div className="relative">
-                  <Car size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                  <Car size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted sm:right-3.5" />
                   <input
-                    className="input !pr-10"
+                    className="input !pr-9 sm:!pr-10"
                     value={form.carNumber}
                     onChange={e => setField('carNumber', e.target.value)}
-                    placeholder="مثال: 1234 أ ب"
+                    placeholder="1234 أ ب"
                     maxLength={50}
                   />
                 </div>
               </div>
-              <div>
+              <div className="min-w-0">
                 <label className="field-label">اسم السائق</label>
                 <div className="relative">
-                  <User size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                  <User size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted sm:right-3.5" />
                   <input
-                    className="input !pr-10"
+                    className="input !pr-9 sm:!pr-10"
                     value={form.driverName}
                     onChange={e => setField('driverName', e.target.value)}
-                    placeholder="اكتب اسم السائق"
+                    placeholder="اسم السائق"
                     maxLength={150}
                   />
                 </div>
@@ -316,13 +312,13 @@ export default function EntryPage() {
             </div>
 
             {/* جهة التحميل + جهة التعتيق */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <div className="min-w-0">
                 <label className="field-label">جهة التحميل</label>
                 <div className="relative">
-                  <MapPin size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                  <MapPin size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted sm:right-3.5" />
                   <input
-                    className="input !pr-10"
+                    className="input !pr-9 sm:!pr-10"
                     value={form.loadingSite}
                     onChange={e => setField('loadingSite', e.target.value)}
                     placeholder="مكان التحميل"
@@ -330,12 +326,12 @@ export default function EntryPage() {
                   />
                 </div>
               </div>
-              <div>
+              <div className="min-w-0">
                 <label className="field-label">جهة التعتيق</label>
                 <div className="relative">
-                  <Factory size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                  <Factory size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted sm:right-3.5" />
                   <input
-                    className="input !pr-10"
+                    className="input !pr-9 sm:!pr-10"
                     value={form.agingSite}
                     onChange={e => setField('agingSite', e.target.value)}
                     placeholder="مكان التعتيق"
@@ -345,13 +341,13 @@ export default function EntryPage() {
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="field-label">ملاحظات</label>
               <div className="relative">
-                <StickyNote size={16} className="pointer-events-none absolute right-3.5 top-4 text-muted" />
+                <StickyNote size={16} className="pointer-events-none absolute right-3.5 top-3.5 text-muted" />
                 <textarea
                   className="input !pr-10"
-                  rows={3}
+                  rows={2}
                   value={form.notes}
                   onChange={e => setField('notes', e.target.value)}
                   placeholder="أي تفاصيل إضافية (اختياري)"
@@ -360,7 +356,7 @@ export default function EntryPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap gap-2.5 pt-0.5 sm:gap-3 sm:pt-1">
               <button type="submit" className="btn btn-primary flex-1 sm:flex-none sm:min-w-[170px]" disabled={saving}>
                 {saving ? (
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
