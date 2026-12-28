@@ -64,7 +64,7 @@ export default function Layout() {
 
   const brand = (
     <div className="flex items-center gap-2 px-5 pb-7 pt-6">
-      <img src="/logo-mark.png" alt="Nile Track" className="h-12 w-auto shrink-0 object-contain" />
+      <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="Nile Track" className="h-12 w-auto shrink-0 object-contain" />
       <div>
         <p className="font-display text-lg font-extrabold leading-tight text-white" dir="ltr">Nile Track</p>
         <p className="text-[10.5px] font-medium tracking-wide text-[#7faea7]">متابعة الحركة اليومية</p>
@@ -131,7 +131,7 @@ export default function Layout() {
       <div className="flex min-w-0 flex-1 flex-col lg:mr-64">
         <header className="sticky top-0 z-30 border-b border-line bg-panel/85 backdrop-blur-md">
           <div className="flex h-[72px] items-center gap-3 px-4 lg:px-8">
-            <img src="/logo-mark.png" alt="Nile Track" className="h-9 w-auto shrink-0 object-contain lg:hidden" />
+            <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="Nile Track" className="h-9 w-auto shrink-0 object-contain lg:hidden" />
             <button
               type="button"
               onClick={() => setNavOpen(true)}

@@ -9,3 +9,5 @@ server/appsettings.Development.json
 !.env.example
 *.log
 *.user
+server/publish/
+logs/

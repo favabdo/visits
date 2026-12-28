@@ -32,7 +32,7 @@ export class ApiError extends Error {
 
 export async function api(path, { method = 'GET', body } = {}) {
   const token = getToken();
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${import.meta.env.BASE_URL}api${path}`, {
     method,
     headers: {
       'Content-Type': 'application/json',

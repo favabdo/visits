@@ -40,7 +40,7 @@ export default function LoginPage() {
         <div className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:26px_26px]" />
 
           <div className="relative flex items-center gap-2">
-            <img src="/logo-mark.png" alt="Nile Track" className="h-14 w-auto shrink-0 object-contain" />
+            <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="Nile Track" className="h-14 w-auto shrink-0 object-contain" />
           <div>
             <p className="font-display text-2xl font-extrabold text-white" dir="ltr">Nile Track</p>
             <p className="text-[11px] tracking-wide text-[#8fb5ae]">متابعة حركة المناديب اليومية</p>
@@ -66,7 +66,7 @@ export default function LoginPage() {
       <section className="flex items-center justify-center p-6 lg:p-12">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-2 lg:hidden">
-            <img src="/logo-mark.png" alt="Nile Track" className="h-12 w-auto shrink-0 object-contain" />
+            <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="Nile Track" className="h-12 w-auto shrink-0 object-contain" />
             <div>
               <p className="font-display text-xl font-extrabold text-ink" dir="ltr">Nile Track</p>
               <p className="text-[11px] text-muted">متابعة الحركة اليومية</p>
