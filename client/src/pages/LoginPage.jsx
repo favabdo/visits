@@ -39,10 +39,8 @@ export default function LoginPage() {
         <div className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-amber/20 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:26px_26px]" />
 
-        <div className="relative flex items-center gap-3">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-[0_10px_24px_rgba(0,0,0,0.3)]">
-            <img src="/logo.png" alt="Nile Track" className="h-full w-full object-contain" />
-          </div>
+          <div className="relative flex items-center gap-2">
+            <img src="/logo-mark.png" alt="Nile Track" className="h-14 w-auto shrink-0 object-contain" />
           <div>
             <p className="font-display text-2xl font-extrabold text-white" dir="ltr">Nile Track</p>
             <p className="text-[11px] tracking-wide text-[#8fb5ae]">متابعة حركة المناديب اليومية</p>
@@ -71,10 +69,8 @@ export default function LoginPage() {
       {/* نموذج الدخول */}
       <section className="flex items-center justify-center p-6 lg:p-12">
         <div className="w-full max-w-md">
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-[0_4px_14px_rgba(8,40,36,0.12)] ring-1 ring-line">
-              <img src="/logo.png" alt="Nile Track" className="h-full w-full object-contain" />
-            </div>
+          <div className="mb-8 flex items-center gap-2 lg:hidden">
+            <img src="/logo-mark.png" alt="Nile Track" className="h-12 w-auto shrink-0 object-contain" />
             <div>
               <p className="font-display text-xl font-extrabold text-ink" dir="ltr">Nile Track</p>
               <p className="text-[11px] text-muted">متابعة الحركة اليومية</p>
