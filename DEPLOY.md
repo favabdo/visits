@@ -11,17 +11,17 @@
 #    Node >= 18 و git و curl
 node -v && git --version && curl --version   # pm2 موجود من Nile Chat غالبًا
 
-# 2) تحميل الكود من GitHub
-sudo mkdir -p /opt/visits && sudo chown $USER:$USER /opt/visits
-git clone https://github.com/favabdo/visits.git /opt/visits
-cd /opt/visits
+# 2) تحميل الكود من GitHub (جنب مجلد الشات)
+cd /home/niletechno/public_html
+git clone https://github.com/favabdo/visits.git visits
+cd /home/niletechno/public_html/visits
 
 # لو الريبو خاص (private) استخدم Deploy Key:
 #   ssh-keygen -t ed25519 -C "visits-deploy" -f ~/.ssh/visits_deploy
 #   cat ~/.ssh/visits_deploy.pub
 #   أضف المفتاح في GitHub: repo > Settings > Deploy keys > Add deploy key (read only ok)
-#   GIT_SSH_COMMAND='ssh -i ~/.ssh/visits_deploy' git clone git@github.com:favabdo/visits.git /opt/visits
-#   وبعدين في /opt/visits: git remote set-url origin git@github.com:favabdo/visits.git
+#   GIT_SSH_COMMAND='ssh -i ~/.ssh/visits_deploy' git clone git@github.com:favabdo/visits.git /home/niletechno/public_html/visits
+#   وبعدين في المجلد: git remote set-url origin git@github.com:favabdo/visits.git
 #   وأي git pull بعد كده: GIT_SSH_COMMAND='ssh -i ~/.ssh/visits_deploy' git pull
 #   (أو اعمل ~/.ssh/config فيه Host github.com IdentityFile ~/.ssh/visits_deploy)
 
@@ -72,7 +72,7 @@ chmod +x run.sh deploy.sh start.sh
 كل التغييرات تجي من GitHub فقط:
 
 ```bash
-cd /opt/visits
+cd /home/niletechno/public_html/visits
 ./deploy.sh        # = git pull --ff-only ثم ./run.sh
 ```
 
