@@ -33,14 +33,12 @@ nano .env
 املأ في `.env`:
 
 ```
-ConnectionStrings__Default=Server=162.55.67.11,1433;Database=ELREBAT;User Id=ELREBAT;Password=....;Encrypt=False;TrustServerCertificate=True;
+ConnectionStrings__Default=Server=nile-servers.com,1433;Database=ELREBAT;User Id=ELREBAT;Password=....;Encrypt=False;TrustServerCertificate=True;
 Jwt__Key=<نص عشوائي طويل 32 حرف على الأقل>
 PORT=5080
 ```
 
-> استخدم بيانات حساب SQL اللي شغال فعلًا. آخر محاولة اتصال بـ `ELREBAT` رجّعت
-> `Login failed for user 'ELREBAT'` (18456)، فاتأكد من اسم المستخدم وكلمة المرور
-> وصلاحياته على الداتابيز قبل ما تشغّل.
+> استخدم بيانات حساب SQL اللي شغال فعلًا على السيرفر `nile-servers.com`.
 
 ```bash
 # 4) التنصيب والتشغيل (بينصّب .NET SDK 10 في ~/.dotnet لو مش موجود)
