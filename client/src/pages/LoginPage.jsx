@@ -47,7 +47,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="relative my-auto max-w-lg py-8">
+        <div className="relative my-auto max-w-lg pb-40 pt-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[11.5px] font-semibold text-[#c7f5ec]">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
             منصة واحدة للفريق كله
