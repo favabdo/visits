@@ -71,14 +71,14 @@ export function StatCard({ icon: Icon, label, value, hint, tone = 'brand' }) {
     danger: 'bg-danger-soft text-danger',
   };
   return (
-    <div className="card flex items-center gap-4 p-5">
-      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tones[tone]}`}>
-        <Icon size={22} />
+    <div className="card flex items-center gap-2.5 p-3 sm:gap-4 sm:p-5">
+      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl ${tones[tone]}`}>
+        <Icon className="h-[18px] w-[18px] sm:h-[22px] sm:w-[22px]" />
       </div>
       <div className="min-w-0">
-        <p className="text-xs font-medium text-muted">{label}</p>
-        <p className="font-display text-2xl font-extrabold leading-tight text-ink">{value}</p>
-        {hint && <p className="mt-0.5 truncate text-[11px] text-muted">{hint}</p>}
+        <p className="text-[11.5px] font-medium text-muted sm:text-xs">{label}</p>
+        <p className="font-display text-xl font-extrabold leading-tight text-ink sm:text-2xl">{value}</p>
+        {hint && <p className="mt-0.5 truncate text-[10.5px] text-muted sm:text-[11px]">{hint}</p>}
       </div>
     </div>
   );

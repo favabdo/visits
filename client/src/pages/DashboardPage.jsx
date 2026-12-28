@@ -104,7 +104,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* بطاقات الملخص */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard icon={ClipboardList} label="عدد الحركات" value={formatNumber(summary.count)} tone="brand" hint="حسب الفلتر الحالي" />
         <StatCard icon={Package} label="إجمالي الكمية" value={formatNumber(summary.totalQuantity)} tone="amber" hint="مجموع الكميات" />
         <StatCard icon={UserRound} label="عدد العملاء" value={formatNumber(summary.customers)} tone="success" hint="عملاء مختلفون" />
