@@ -1,36 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  BarChart3,
-  ClipboardList,
-  Lock,
-  LogIn,
-  Truck,
-  User,
-  UserCog,
-  Eye,
-  EyeOff,
-} from 'lucide-react';
+import { Lock, LogIn, User, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../auth';
 import { Alert } from '../components/ui';
-
-const FEATURES = [
-  {
-    icon: ClipboardList,
-    title: 'تسجيل سريع للحركة',
-    text: 'تاريخ، عميل، صنف، كمية، سيارة، سائق، وجهة تحميل وتعتيق، وملاحظات.',
-  },
-  {
-    icon: BarChart3,
-    title: 'لوحة مشرف واضحة',
-    text: 'كل الحركات في مكان واحد، مع فلترة بالمندوب والتاريخ والبحث.',
-  },
-  {
-    icon: UserCog,
-    title: 'صلاحيات منفصلة',
-    text: 'المندوب يسجل حركاته، المشرف يتابع، والمدير يدير الحسابات.',
-  },
-];
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -68,11 +40,11 @@ export default function LoginPage() {
         <div className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:26px_26px]" />
 
         <div className="relative flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-bright to-brand text-white shadow-[0_10px_24px_rgba(20,184,166,0.4)]">
-            <Truck size={24} />
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-[0_10px_24px_rgba(0,0,0,0.3)]">
+            <img src="/logo.png" alt="Nile Track" className="h-full w-full object-contain" />
           </div>
           <div>
-            <p className="font-display text-xl font-extrabold text-white">حركات المناديب</p>
+            <p className="font-display text-2xl font-extrabold text-white" dir="ltr">Nile Track</p>
             <p className="text-[11px] tracking-wide text-[#8fb5ae]">متابعة حركة المناديب اليومية</p>
           </div>
         </div>
@@ -91,34 +63,20 @@ export default function LoginPage() {
             المندوب يسجل الحركات، المشرف يفلتر بالمندوب أو التاريخ، والمدير يضيف الحسابات.
             دخول واحد، وكل شخص يرى ما يخصه فقط.
           </p>
-
-          <div className="mt-9 space-y-3">
-            {FEATURES.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="flex items-start gap-4 rounded-2xl bg-white/[0.06] p-4 backdrop-blur-sm">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-soft text-amber-dark">
-                  <Icon size={19} />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-white">{title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#9fbfb9]">{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
 
-        <p className="relative text-[11px] text-[#6f9992]">© {new Date().getFullYear()} حركات المناديب</p>
+        <p className="relative text-[11px] text-[#6f9992]">© {new Date().getFullYear()} Nile Track</p>
       </section>
 
       {/* نموذج الدخول */}
       <section className="flex items-center justify-center p-6 lg:p-12">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-bright to-brand text-white">
-              <Truck size={22} />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-[0_4px_14px_rgba(8,40,36,0.12)] ring-1 ring-line">
+              <img src="/logo.png" alt="Nile Track" className="h-full w-full object-contain" />
             </div>
             <div>
-              <p className="font-display text-lg font-extrabold text-ink">حركات المناديب</p>
+              <p className="font-display text-xl font-extrabold text-ink" dir="ltr">Nile Track</p>
               <p className="text-[11px] text-muted">متابعة الحركة اليومية</p>
             </div>
           </div>

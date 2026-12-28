@@ -7,7 +7,6 @@ import {
   Menu,
   PackageCheck,
   ShieldCheck,
-  Truck,
   Users,
   X,
 } from 'lucide-react';
@@ -65,11 +64,11 @@ export default function Layout() {
 
   const brand = (
     <div className="flex items-center gap-3 px-6 pb-7 pt-6">
-      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-bright to-brand text-white shadow-[0_8px_20px_rgba(20,184,166,0.35)]">
-        <Truck size={22} />
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
+        <img src="/logo.png" alt="Nile Track" className="h-full w-full object-contain" />
       </div>
       <div>
-        <p className="font-display text-lg font-extrabold leading-tight text-white">حركات المناديب</p>
+        <p className="font-display text-lg font-extrabold leading-tight text-white" dir="ltr">Nile Track</p>
         <p className="text-[10.5px] font-medium tracking-wide text-[#7faea7]">متابعة الحركة اليومية</p>
       </div>
     </div>
@@ -134,6 +133,9 @@ export default function Layout() {
       <div className="flex min-w-0 flex-1 flex-col lg:mr-64">
         <header className="sticky top-0 z-30 border-b border-line bg-panel/85 backdrop-blur-md">
           <div className="flex h-[72px] items-center gap-3 px-4 lg:px-8">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-[0_2px_8px_rgba(8,40,36,0.12)] lg:hidden">
+              <img src="/logo.png" alt="Nile Track" className="h-full w-full object-contain" />
+            </div>
             <button
               type="button"
               onClick={() => setNavOpen(true)}
