@@ -7,10 +7,20 @@ APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$APP_DIR"
 
 # تحميل متغيرات البيئة من .env (ConnectionStrings__Default, Jwt__Key, PORT ...)
+# قراءة سطر بسطر بدون source: القيم فيها ; ومسافات (connection string) وكانت بتتكسر.
 if [ -f .env ]; then
-  set -a
-  . ./.env
-  set +a
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    case "$line" in ''|\#*) continue ;; esac
+    key="${line%%=*}"
+    [ "$key" = "$line" ] && continue
+    val="${line#*=}"
+    case "$val" in
+      \"*\") val="${val#\"}"; val="${val%\"}" ;;
+      \'*\') val="${val#\'}"; val="${val%\'}" ;;
+    esac
+    export "$key=$val"
+  done < .env
 fi
 
 export ASPNETCORE_ENVIRONMENT=Production

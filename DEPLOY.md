@@ -53,7 +53,7 @@ chmod +x run.sh deploy.sh start.sh
 
 ## ربط الدومين (reverse proxy)
 
-`run.sh` (لو اشتغل root أو بـ sudo) ينسخ إعداد جاهز:
+`run.sh` (لو اشتغل root أو بـ sudo) ينسخ إعداد جاهز من `server/deploy/`:
 
 - **Nginx:** `/etc/nginx/snippets/visits-locations.conf`
 - **Apache:** `/etc/apache2/conf-available/visits.conf`

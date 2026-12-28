@@ -200,8 +200,11 @@ if [ "$(id -u)" -eq 0 ]; then
   if command -v nginx >/dev/null 2>&1 && [ -d /etc/nginx ]; then
     DEST="/etc/nginx/snippets/visits-locations.conf"
     mkdir -p /etc/nginx/snippets
-    cp "$APP_DIR/deploy/nginx-visits.conf" "$DEST"
-    ok "Copied Nginx config to $DEST"
+    if cp "$APP_DIR/server/deploy/nginx-visits.conf" "$DEST"; then
+      ok "Copied Nginx config to $DEST"
+    else
+      warn "Could not copy Nginx config from server/deploy/nginx-visits.conf"
+    fi
     echo "   Add this line inside your existing niletechno.com server{} block if it isn't there yet:"
     echo "     include $DEST;"
     echo "   Then: nginx -t && systemctl reload nginx"
@@ -213,8 +216,11 @@ if [ "$(id -u)" -eq 0 ]; then
     [ -d "$APACHE_CONF_DIR" ] || APACHE_CONF_DIR="/etc/httpd/conf.d"
     if [ -d "$APACHE_CONF_DIR" ]; then
       DEST="$APACHE_CONF_DIR/visits.conf"
-      cp "$APP_DIR/deploy/apache-visits.conf" "$DEST"
-      ok "Copied Apache config to $DEST"
+      if cp "$APP_DIR/server/deploy/apache-visits.conf" "$DEST"; then
+        ok "Copied Apache config to $DEST"
+      else
+        warn "Could not copy Apache config from server/deploy/apache-visits.conf"
+      fi
       echo "   Enable it once:  a2enconf visits   (or add: Include $DEST inside the niletechno.com <VirtualHost>)"
       echo "   Then: apachectl configtest && systemctl reload apache2"
       INSTALLED_PROXY=1
@@ -222,11 +228,11 @@ if [ "$(id -u)" -eq 0 ]; then
   fi
 
   if [ "$INSTALLED_PROXY" -eq 0 ]; then
-    warn "Neither Nginx nor Apache detected — copy deploy/nginx-visits.conf or deploy/apache-visits.conf manually."
+    warn "Neither Nginx nor Apache detected — copy server/deploy/nginx-visits.conf or server/deploy/apache-visits.conf manually."
   fi
 else
   warn "Not running as root — skipping reverse-proxy snippet install."
-  echo "   Copy deploy/nginx-visits.conf or deploy/apache-visits.conf into your web server config (as root)."
+  echo "   Copy server/deploy/nginx-visits.conf or server/deploy/apache-visits.conf into your web server config (as root)."
 fi
 
 # ---------------------------------------------------------------------------
