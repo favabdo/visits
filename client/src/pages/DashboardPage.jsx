@@ -112,19 +112,19 @@ export default function DashboardPage() {
       </div>
 
       {/* الفلاتر */}
-      <form onSubmit={applyFilters} className="card p-5">
-        <div className="mb-4 flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand">
-            <CalendarRange size={18} />
+      <form onSubmit={applyFilters} className="card p-3.5 sm:p-5">
+        <div className="mb-3 flex items-center gap-2 sm:mb-4">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand sm:h-9 sm:w-9">
+            <CalendarRange size={17} />
           </div>
           <div>
-            <p className="text-sm font-extrabold text-ink">فلترة الحركات</p>
+            <p className="text-[13.5px] font-extrabold text-ink sm:text-sm">فلترة الحركات</p>
             <p className="text-[11px] text-muted">اختر مندوبًا أو فترة تاريخ أو ابحث بالعميل والصنف</p>
           </div>
         </div>
 
-        <div className="grid gap-3 lg:grid-cols-[200px_160px_160px_1fr_auto]">
-          <div>
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-[200px_160px_160px_1fr_auto]">
+          <div className="col-span-2 lg:col-span-1">
             <label className="field-label">المندوب</label>
             <select
               className="input"
@@ -158,7 +158,7 @@ export default function DashboardPage() {
               onChange={e => setFilters(f => ({ ...f, to: e.target.value }))}
             />
           </div>
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <label className="field-label">بحث</label>
             <div className="relative">
               <Search size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -170,8 +170,8 @@ export default function DashboardPage() {
               />
             </div>
           </div>
-          <div className="flex items-end gap-2">
-            <button type="submit" className="btn btn-primary">
+          <div className="col-span-2 flex items-end gap-2 lg:col-span-1">
+            <button type="submit" className="btn btn-primary flex-1 lg:flex-none">
               <Search size={17} />
               تطبيق
             </button>
