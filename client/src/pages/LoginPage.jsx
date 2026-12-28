@@ -57,10 +57,6 @@ export default function LoginPage() {
             <br />
             وتابع كل شيء من لوحة واحدة.
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-[#a7c6c0]">
-            المندوب يسجل الحركات، المشرف يفلتر بالمندوب أو التاريخ، والمدير يضيف الحسابات.
-            دخول واحد، وكل شخص يرى ما يخصه فقط.
-          </p>
         </div>
 
         <p className="relative text-[11px] text-[#6f9992]">© {new Date().getFullYear()} Nile Track</p>
