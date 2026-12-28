@@ -136,11 +136,6 @@ export default function LoginPage() {
                 {loading ? 'جاري الدخول...' : 'دخول'}
               </button>
             </form>
-
-            <div className="mt-7 rounded-2xl bg-panel-soft p-4 text-xs leading-relaxed text-muted">
-              الحسابات تُضاف من صفحة <span className="font-bold text-ink">المستخدمون</span> بواسطة المدير.
-              لو نسيت كلمة المرور تواصل مع المدير.
-            </div>
           </div>
         </div>
       </section>
