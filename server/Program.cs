@@ -4,7 +4,13 @@ using Microsoft.IdentityModel.Tokens;
 using SellsVisits.Api.Data;
 using SellsVisits.Api.Endpoints;
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    // Always resolve appsettings.json and wwwroot next to the published DLL,
+    // not from the folder start.sh was launched in.
+    ContentRootPath = AppContext.BaseDirectory
+});
 
 // Render (and most hosts) pass the listening port in the PORT variable.
 var port = Environment.GetEnvironmentVariable("PORT");
