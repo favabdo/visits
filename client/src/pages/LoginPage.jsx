@@ -34,7 +34,7 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen bg-paper lg:grid-cols-[1.05fr_1fr]">
       {/* الجانب التعريفي */}
-      <section className="relative hidden overflow-hidden bg-sidebar p-10 lg:flex lg:flex-col lg:justify-between">
+      <section className="relative hidden overflow-hidden bg-sidebar p-10 lg:flex lg:flex-col">
         <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-brand-bright/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-amber/20 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:26px_26px]" />
@@ -47,7 +47,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="relative max-w-lg">
+        <div className="relative my-auto max-w-lg py-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[11.5px] font-semibold text-[#c7f5ec]">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
             منصة واحدة للفريق كله
