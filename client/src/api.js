@@ -82,6 +82,13 @@ export const entriesApi = {
   remove: (id) => api(`/entries/${id}`, { method: 'DELETE' }),
 };
 
+export const lookupApi = {
+  search: (kind, q = '') => {
+    const qs = q ? `?q=${encodeURIComponent(q)}` : '';
+    return api(`/lookup/${kind}${qs}`);
+  },
+};
+
 export const usersApi = {
   reps: () => api('/users/reps'),
   list: () => api('/users'),

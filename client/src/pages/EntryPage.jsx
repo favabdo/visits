@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { entriesApi, usersApi } from '../api';
 import { useAuth } from '../auth';
-import { Alert, EmptyState, Modal, Spinner } from '../components/ui';
+import { Alert, Autocomplete, EmptyState, Modal, Spinner } from '../components/ui';
 import { formatDate, formatNumber, todayISO } from '../utils';
 
 const emptyForm = {
@@ -269,45 +269,43 @@ export default function EntryPage() {
               <label className="field-label">
                 اسم الصنف <span className="text-danger">*</span>
               </label>
-              <div className="relative">
-                <Package size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
-                <input
-                  className="input !pr-10"
-                  value={form.itemName}
-                  onChange={e => setField('itemName', e.target.value)}
-                  placeholder="اكتب اسم الصنف"
-                  maxLength={200}
-                />
-              </div>
+              <Autocomplete
+                kind="items"
+                icon={Package}
+                value={form.itemName}
+                onChange={v => setField('itemName', v)}
+                placeholder="اكتب أول حروف الصنف واختر من القائمة"
+                maxLength={200}
+              />
             </div>
 
             {/* السيارة + السائق */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <div className="min-w-0">
                 <label className="field-label">رقم السيارة</label>
-                <div className="relative">
-                  <Car size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted sm:right-3.5" />
-                  <input
-                    className="input !pr-9 sm:!pr-10"
-                    value={form.carNumber}
-                    onChange={e => setField('carNumber', e.target.value)}
-                    placeholder="1234 أ ب"
-                    maxLength={50}
-                  />
-                </div>
+                <Autocomplete
+                  kind="cars"
+                  icon={Car}
+                  value={form.carNumber}
+                  onChange={v => setField('carNumber', v)}
+                  placeholder="اكتب واختر السيارة"
+                  maxLength={50}
+                  inputClass="input !pr-9 sm:!pr-10"
+                  iconClass="right-3 sm:right-3.5"
+                />
               </div>
               <div className="min-w-0">
                 <label className="field-label">اسم السائق</label>
-                <div className="relative">
-                  <User size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted sm:right-3.5" />
-                  <input
-                    className="input !pr-9 sm:!pr-10"
-                    value={form.driverName}
-                    onChange={e => setField('driverName', e.target.value)}
-                    placeholder="اسم السائق"
-                    maxLength={150}
-                  />
-                </div>
+                <Autocomplete
+                  kind="drivers"
+                  icon={User}
+                  value={form.driverName}
+                  onChange={v => setField('driverName', v)}
+                  placeholder="اكتب واختر السائق"
+                  maxLength={150}
+                  inputClass="input !pr-9 sm:!pr-10"
+                  iconClass="right-3 sm:right-3.5"
+                />
               </div>
             </div>
 

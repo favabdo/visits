@@ -80,6 +80,7 @@ app.MapGet("/api/health", async (Db db) =>
 app.MapAuthEndpoints();
 app.MapEntryEndpoints();
 app.MapUserEndpoints();
+app.MapLookupEndpoints();
 
 // SPA fallback for client-side routes (anything that is not /api).
 app.MapFallback(async context =>
