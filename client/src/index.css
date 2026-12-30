@@ -188,7 +188,8 @@ h3 {
     .input {
       height: 42px;
       border-radius: 12px;
-      font-size: 13.5px;
+      /* 16px عشان iOS Safari ما يعملش zoom للصفحة لما الحقل ياخد focus */
+      font-size: 16px;
     }
     input[type="date"].input {
       min-height: 42px;
@@ -210,6 +211,15 @@ h3 {
     margin-top: 4px;
     font-size: 11.5px;
     color: var(--color-muted);
+  }
+}
+
+/* iOS Safari بيعمل zoom للصفحة لو خط أي حقل إدخال أقل من 16px */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
 
