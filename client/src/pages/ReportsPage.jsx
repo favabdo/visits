@@ -196,6 +196,16 @@ export default function ReportsPage() {
   );
 
   const handlePrint = () => {
+    const prevTitle = document.title;
+    const from = data.from || applied.from;
+    const to = data.to || applied.to;
+    const range = from && to && from !== to ? `${from}_${to}` : from || to || todayISO();
+    document.title = `تقرير-نيل-تراك-${range}`;
+    const restore = () => {
+      document.title = prevTitle;
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
     window.print();
   };
 
