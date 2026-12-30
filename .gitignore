@@ -11,3 +11,7 @@ server/appsettings.Development.json
 *.user
 server/publish/
 logs/
+.deploy-last-good
+.deploy-last-bad
+.auto-deploy.lock
+.auto-deploy.lock.d/

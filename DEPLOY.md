@@ -65,6 +65,24 @@ chmod +x run.sh deploy.sh start.sh
 
 لو لسه فيه `Location /visits` أو `ProxyPass` قديم للـ visits، شيله عشان التعارض.
 
+## النشر التلقائي (اختياري، مرة واحدة)
+
+ينفع تسيب السيرفر يسحب أي كوميت جديد لوحده ويعمل rebuild، ويرجع لآخر نسخة شغالة لو حصلت مشكلة:
+
+```bash
+cd /home/niletechno/public_html/visits
+chmod +x auto-deploy.sh
+./auto-deploy.sh --install
+```
+
+- cron بيشغل `auto-deploy.sh` كل دقيقتين (كـ root).
+- فيه كوميت جديد على `main`: يعمل `git reset` + `./run.sh` + اختبار `/api/health`.
+- البناء أو الـ health فشل: يرجع لآخر كوميت شغال (`last-good`) ويعيد build له، ويتجاهل الكوميت الفاشل لحد ما يجي غيره.
+- اللوج: `tail -f logs/auto-deploy.log`
+- للإيقاف: `crontab -e` وشيل سطر `auto-deploy.sh`.
+
+> ملاحظة: الواجهة لا تعمل build إلا على السيرفر، فأي تعديل محلي لازم يتعمل له commit و push الأول.
+
 ## أي تحديث بعد كده
 
 كل التغييرات تجي من GitHub فقط:
