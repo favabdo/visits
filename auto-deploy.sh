@@ -28,6 +28,15 @@ git config --global --add safe.directory "$APP_DIR" >/dev/null 2>&1 || true
 export PATH="$HOME/.dotnet:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 [ -d "$HOME/.dotnet" ] && export DOTNET_ROOT="$HOME/.dotnet"
 
+# cron مابيقراش .bashrc، فلو node زي ما هو متثبت بـ nvm أو pm2 في مكان تاني
+# لازم نضيفهم للـ PATH يدويًا عشان run.sh يلاقيهم.
+for d in "$HOME"/.nvm/versions/node/*/bin /home/niletechno/.nvm/versions/node/*/bin /usr/local/nvm/versions/node/*/bin /opt/node*/bin "$HOME"/.local/share/pnpm /usr/local/node*/bin; do
+  [ -d "$d" ] && PATH="$d:$PATH"
+done
+export PATH
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+[ -z "${PM2_HOME:-}" ] && export PM2_HOME="$HOME/.pm2"
+
 BRANCH="main"
 REMOTE="origin"
 LOG_DIR="$APP_DIR/logs"
