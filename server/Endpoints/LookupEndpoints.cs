@@ -15,10 +15,13 @@ public static class LookupEndpoints
 
     public static void MapLookupEndpoints(this WebApplication app)
     {
-        app.MapGet("/api/lookup/{kind}", async (string kind, string? q, Db db) =>
+        app.MapGet("/api/lookup/{kind}", async (string kind, string? q, int? offset, int? limit, Db db) =>
         {
             if (!Tables.TryGetValue(kind, out var table))
                 return Results.BadRequest(new { error = "نوع غير معروف" });
+
+            var skip = Math.Max(0, offset ?? 0);
+            var take = Math.Clamp(limit ?? 10, 1, 50);
 
             var term = (q ?? "").Trim();
             string? like = null, prefix = null;
@@ -37,7 +40,7 @@ public static class LookupEndpoints
                       AND (@Like IS NULL OR Name_Ar LIKE @Like)
                 ) x
                 ORDER BY CASE WHEN @Prefix IS NULL OR Name_Ar LIKE @Prefix THEN 0 ELSE 1 END, Name_Ar
-                OFFSET 0 ROWS FETCH NEXT 50 ROWS ONLY
+                OFFSET @Offset ROWS FETCH NEXT @Limit ROWS ONLY
                 """;
 
             try
@@ -46,6 +49,8 @@ public static class LookupEndpoints
                 await using var cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.Add("@Like", System.Data.SqlDbType.NVarChar, 400).Value = (object?)like ?? DBNull.Value;
                 cmd.Parameters.Add("@Prefix", System.Data.SqlDbType.NVarChar, 400).Value = (object?)prefix ?? DBNull.Value;
+                cmd.Parameters.Add("@Offset", System.Data.SqlDbType.Int).Value = skip;
+                cmd.Parameters.Add("@Limit", System.Data.SqlDbType.Int).Value = take;
                 var names = new List<string>();
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync()) names.Add(r.GetString(0));

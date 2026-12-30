@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { lookupApi } from '../api';
 import { roleTone, ROLE_LABELS } from '../utils';
@@ -64,6 +64,8 @@ export function Modal({ open, title, subtitle, onClose, children, width = 'max-w
   );
 }
 
+const PAGE = 10;
+
 export function Autocomplete({
   kind,
   value,
@@ -77,6 +79,8 @@ export function Autocomplete({
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(false);
   const [highlight, setHighlight] = useState(-1);
   const boxRef = useRef(null);
   const seqRef = useRef(0);
@@ -85,12 +89,16 @@ export function Autocomplete({
     if (!open) return undefined;
     const seq = ++seqRef.current;
     setLoading(true);
+    setLoadingMore(false);
+    setHasMore(false);
     const timer = setTimeout(() => {
       lookupApi
-        .search(kind, value.trim())
+        .search(kind, value.trim(), { offset: 0, limit: PAGE })
         .then(list => {
           if (seq !== seqRef.current) return;
-          setOptions(Array.isArray(list) ? list : []);
+          const arr = Array.isArray(list) ? list : [];
+          setOptions(arr);
+          setHasMore(arr.length === PAGE);
           setHighlight(-1);
         })
         .catch(() => {
@@ -102,6 +110,29 @@ export function Autocomplete({
     }, 200);
     return () => clearTimeout(timer);
   }, [open, value, kind]);
+
+  const loadMore = () => {
+    if (loading || loadingMore || !hasMore) return;
+    const seq = seqRef.current;
+    setLoadingMore(true);
+    lookupApi
+      .search(kind, value.trim(), { offset: options.length, limit: PAGE })
+      .then(list => {
+        if (seq !== seqRef.current) return;
+        const arr = Array.isArray(list) ? list : [];
+        setOptions(prev => [...prev, ...arr.filter(x => !prev.includes(x))]);
+        setHasMore(arr.length === PAGE);
+      })
+      .catch(() => {
+        if (seq === seqRef.current) setHasMore(false);
+      })
+      .finally(() => setLoadingMore(false));
+  };
+
+  const onListScroll = e => {
+    const el = e.currentTarget;
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 24) loadMore();
+  };
 
   useEffect(() => {
     const onPointerDown = e => {
@@ -143,7 +174,7 @@ export function Autocomplete({
         <Icon size={16} className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted ${iconClass}`} />
       )}
       <input
-        className={inputClass}
+        className={`${inputClass} !pl-9`}
         value={value}
         onChange={e => {
           onChange(e.target.value);
@@ -157,8 +188,21 @@ export function Autocomplete({
         role="combobox"
         aria-expanded={open}
       />
+      <button
+        type="button"
+        tabIndex={-1}
+        onMouseDown={e => e.preventDefault()}
+        onClick={() => setOpen(o => !o)}
+        aria-label="عرض الاختيارات"
+        className="absolute left-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted transition hover:bg-panel-soft hover:text-ink"
+      >
+        <ChevronDown size={16} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
       {open && (
-        <div className="card absolute inset-x-0 top-full z-30 mt-1 max-h-60 overflow-y-auto p-1 shadow-lg">
+        <div
+          className="card absolute inset-x-0 top-full z-30 mt-1 max-h-60 overflow-y-auto p-1 shadow-lg"
+          onScroll={onListScroll}
+        >
           {loading && options.length === 0 ? (
             <div className="px-3 py-2 text-xs text-muted">جاري البحث...</div>
           ) : options.length === 0 ? (
@@ -178,6 +222,12 @@ export function Autocomplete({
                 {option}
               </button>
             ))
+          )}
+          {loadingMore && (
+            <div className="px-3 py-2 text-center text-xs text-muted">جاري تحميل المزيد...</div>
+          )}
+          {!hasMore && !loading && !loadingMore && options.length > 0 && (
+            <div className="px-3 py-2 text-center text-[11px] text-muted">انتهت النتائج</div>
           )}
         </div>
       )}

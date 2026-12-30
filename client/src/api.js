@@ -83,9 +83,12 @@ export const entriesApi = {
 };
 
 export const lookupApi = {
-  search: (kind, q = '') => {
-    const qs = q ? `?q=${encodeURIComponent(q)}` : '';
-    return api(`/lookup/${kind}${qs}`);
+  search: (kind, q = '', { offset = 0, limit = 10 } = {}) => {
+    const qs = new URLSearchParams();
+    if (q) qs.set('q', q);
+    qs.set('offset', String(offset));
+    qs.set('limit', String(limit));
+    return api(`/lookup/${kind}?${qs.toString()}`);
   },
 };
 
