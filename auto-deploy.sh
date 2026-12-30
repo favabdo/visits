@@ -21,6 +21,9 @@ set -uo pipefail
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$APP_DIR" || exit 1
 
+# المجلد ملك niletechno و cron شغال root؛ لازم نستثنيه من فحص الملكية.
+git config --global --add safe.directory "$APP_DIR" >/dev/null 2>&1 || true
+
 # cron مابيحمّلش PATH بتاع الشل؛ نضيف أماكن الأدوات المعتادة.
 export PATH="$HOME/.dotnet:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 [ -d "$HOME/.dotnet" ] && export DOTNET_ROOT="$HOME/.dotnet"
