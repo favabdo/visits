@@ -5,6 +5,7 @@ import Layout from './components/Layout';
 import LoginPage from './pages/LoginPage';
 import EntryPage from './pages/EntryPage';
 import DashboardPage from './pages/DashboardPage';
+import ReportsPage from './pages/ReportsPage';
 import UsersPage from './pages/UsersPage';
 
 function FullLoader() {
@@ -62,6 +63,14 @@ export default function App() {
           element={
             <Protected managerOnly>
               <DashboardPage />
+            </Protected>
+          }
+        />
+        <Route
+          path="/reports"
+          element={
+            <Protected managerOnly>
+              <ReportsPage />
             </Protected>
           }
         />

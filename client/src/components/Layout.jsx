@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
+  BarChart3,
   ClipboardPlus,
   LayoutDashboard,
   LogOut,
@@ -17,6 +18,7 @@ import { RoleBadge } from './ui';
 const PAGE_TITLES = {
   '/entry': { title: 'تسجيل حركة جديدة', sub: 'أدخل بيانات الحركة ثم احفظها' },
   '/dashboard': { title: 'لوحة المشرف', sub: 'كل الحركات المسجلة مع الفلترة' },
+  '/reports': { title: 'التقارير', sub: 'ملخص الفترة وتفاصيل كل مندوب مع الطباعة PDF' },
   '/users': { title: 'إدارة المستخدمين', sub: 'إضافة الحسابات وتحديد الصلاحيات' },
   '/': { title: 'تسجيل حركة جديدة', sub: 'أدخل بيانات الحركة ثم احفظها' },
 };
@@ -29,6 +31,7 @@ export default function Layout() {
 
   const links = [
     ...(isManager ? [{ to: '/dashboard', label: 'لوحة المشرف', icon: LayoutDashboard }] : []),
+    ...(isManager ? [{ to: '/reports', label: 'التقارير', icon: BarChart3 }] : []),
     { to: '/entry', label: 'تسجيل حركة', icon: ClipboardPlus },
     ...(isAdmin ? [{ to: '/users', label: 'المستخدمون', icon: Users }] : []),
   ];
@@ -95,9 +98,9 @@ export default function Layout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-paper">
+    <div className="app-shell flex min-h-screen bg-paper">
       {/* شريط جانبي ثابت - ديسكتوب */}
-      <aside className="fixed inset-y-0 right-0 z-40 hidden w-64 flex-col bg-sidebar lg:flex">
+      <aside className="app-sidebar no-print fixed inset-y-0 right-0 z-40 hidden w-64 flex-col bg-sidebar lg:flex">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-[#14b8a6]/15 to-transparent" />
         <div className="relative flex flex-1 flex-col">
           {brand}
@@ -108,7 +111,7 @@ export default function Layout() {
 
       {/* شريط جانبي للموبايل */}
       {navOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="no-print fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-[#06211e]/55 backdrop-blur-sm" onClick={() => setNavOpen(false)} />
           <aside className="absolute inset-y-0 right-0 flex w-72 flex-col bg-sidebar">
             <button
@@ -128,8 +131,8 @@ export default function Layout() {
         </div>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col lg:mr-64">
-        <header className="sticky top-0 z-30 border-b border-line bg-panel/85 backdrop-blur-md">
+      <div className="app-main-wrap flex min-w-0 flex-1 flex-col lg:mr-64">
+        <header className="app-header no-print sticky top-0 z-30 border-b border-line bg-panel/85 backdrop-blur-md">
           <div className="flex h-[72px] items-center gap-3 px-4 lg:px-8">
             <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="Nile Track" className="h-9 w-auto shrink-0 object-contain lg:hidden" />
             <button
@@ -152,7 +155,7 @@ export default function Layout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 lg:px-8">
+        <main className="app-main mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 lg:px-8">
           <Outlet />
         </main>
       </div>

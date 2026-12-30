@@ -223,6 +223,79 @@ h3 {
   }
 }
 
+/* عناصر تظهر فقط في الطباعة */
+.print-only {
+  display: none;
+}
+
+/* تنسيق الطباعة / حفظ PDF */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 10mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print,
+  .app-sidebar,
+  .app-header {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .app-shell {
+    display: block !important;
+    min-height: auto !important;
+    background: #fff !important;
+  }
+  .app-main-wrap {
+    margin: 0 !important;
+    display: block !important;
+  }
+  .app-main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #bcd9d2 !important;
+    border-radius: 12px !important;
+  }
+  .print-break {
+    break-before: page;
+    page-break-before: always;
+  }
+  .avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .report-table {
+    font-size: 10px !important;
+  }
+  .report-table thead {
+    display: table-header-group;
+  }
+  .report-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .report-table th,
+  .report-table td {
+    padding: 4px 5px !important;
+  }
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+}
+
 /* شريط تمرير هادئ */
 ::-webkit-scrollbar {
   width: 7px;

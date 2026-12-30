@@ -81,6 +81,7 @@ app.MapAuthEndpoints();
 app.MapEntryEndpoints();
 app.MapUserEndpoints();
 app.MapLookupEndpoints();
+app.MapReportEndpoints();
 
 // SPA fallback for client-side routes (anything that is not /api).
 app.MapFallback(async context =>

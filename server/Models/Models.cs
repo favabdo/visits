@@ -46,3 +46,35 @@ public record EntriesResponse(
     int Page,
     int PageSize,
     EntrySummary Summary);
+
+public record ReportTotals(
+    int Count,
+    decimal TotalQuantity,
+    int Customers,
+    int Reps,
+    int Items,
+    int Cars,
+    int Drivers);
+
+public record ReportDay(DateOnly Date, int Count, decimal Quantity, int Customers);
+
+public record ReportRep(
+    int RepId,
+    string RepName,
+    int Count,
+    decimal Quantity,
+    int Customers,
+    List<EntryDto> Entries);
+
+public record ReportBreakdown(string Name, int Count, decimal Quantity);
+
+public record ReportResponse(
+    DateOnly From,
+    DateOnly To,
+    ReportTotals Totals,
+    List<ReportDay> ByDay,
+    List<ReportRep> ByRep,
+    List<ReportBreakdown> ByItem,
+    List<ReportBreakdown> ByCustomer,
+    List<ReportBreakdown> ByCar,
+    List<ReportBreakdown> ByDriver);
